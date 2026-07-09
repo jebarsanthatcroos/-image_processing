@@ -1,16 +1,14 @@
 import cv2
 import numpy as np
 
-image = np.zeros((512, 512, 3), np.uint8)
+image = cv2.imread('images.jpg', -1) 
 
-cv2.line(image, (0, 0), (512, 512), (255, 0, 0), 5)
-
-cv2.rectangle(image, (100, 100), (300, 300), (0, 255, 0), 3)
-
-cv2.circle(image, (400, 400), 50, (0, 0, 255), -1)
-
-
+ 
 cv2.imshow("Image",image)
 
-cv2.waitKey(0) 
-cv2.destroyAllWindows()
+k = cv2.waitKey(0) 
+if k == 27: 
+    cv2.destroyAllWindows()
+elif k == ord('s'):
+ cv2.imwrite('images.webp', image)
+
