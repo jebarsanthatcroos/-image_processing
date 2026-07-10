@@ -10,5 +10,5 @@ k = cv2.waitKey(0)
 if k == 27: 
     cv2.destroyAllWindows()
 elif k == ord('s'):
- cv2.imwrite('images.webp', image)
+ cv2.imwrite('images.png', image)
 
