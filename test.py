@@ -1,29 +1,44 @@
 import cv2
 
-cap = cv2.VideoCapture(0)
-fourcc = cv2.VideoWriter_fourcc('X', 'V', 'I', 'D')
-out = cv2.VideoWriter('output.avi', fourcc, 20.0, (640, 480))
-print(cap.isOpened())
+image =cv2.imread('images.jpg', -1)
 
-while cap.isOpened():
-    ret, frame = cap.read()
-    if not ret:
-        break
 
-    print(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
-    print(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
+if  image is None:
+    print("image is not found")
 
-    out.write(frame)
+else:
+ print("Image size :",image.size)
+ print("image shape :",image.shape)
+ print( "image data type:",image.dtype)
 
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    cv2.imshow('frame', gray)
+ b,g ,r =cv2.split(image)
+ image = cv2.merge((b,g,r))
+ cv2.imshow("original lungs image",image)
+ cv2.waitKey(0)
+ cv2.destroyAllWindows()
 
-    if cv2.waitKey(1) & 0xFF == ord('q'):
-        break
+ 
 
-cap.release()
-out.release()
-cv2.destroyAllWindows()
 
+ 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
 
 
